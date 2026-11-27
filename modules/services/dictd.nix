@@ -4,6 +4,7 @@
   pkgs,
   ...
 }: let
+  pidFile = "/run/dictd/dictd.pid";
   # WordNet's index preserves case and punctuation without declaring them.
   # Normalize its search keys so dictd's binary search can find every entry.
   wordnetDB =
@@ -69,5 +70,10 @@ in {
     // {
       User = "dictd";
       Group = "dictd";
+      RuntimeDirectory = "dictd";
+      RuntimeDirectoryMode = "0700";
+      PIDFile = pidFile;
+      # Upstream places its generated configuration in the service user's home.
+      ExecStart = lib.mkForce "${pkgs.dict}/sbin/dictd -s -c ${config.users.users.dictd.home}/dictd.conf --locale en_US.UTF-8 --pid-file ${pidFile}";
     };
 }
