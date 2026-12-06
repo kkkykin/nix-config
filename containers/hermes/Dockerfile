@@ -33,7 +33,10 @@ RUN npm install -g @anthropic-ai/claude-code
 RUN npm install -g @openai/codex
 
 # DeepSeek Harness
-RUN npm install -g @deepseek-ai/dsh
+# RUN npm install -g @deepseek-ai/dsh
+
+# Pi
+RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 
 RUN rm -rf /var/lib/apt/lists/*
 

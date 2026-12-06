@@ -82,7 +82,7 @@ in {
     container = {
       enable = true;
       backend = "podman";
-      image = "46772a97a0972fe46298d9670337e73821a3449ca4632a216ae9b8ee4eaf603e";
+      image = "b1b15b623bee6fb7e1d448a8c22e1018212d1cadc1e862b7ab1b8d47cdc37cc1";
       hostUsers = [username];
 
       extraVolumes = [

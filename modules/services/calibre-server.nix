@@ -14,8 +14,8 @@ in {
   services.calibre-server = {
     enable = true;
     package = pkg;
-    host = "127.0.0.1";
-    openFirewall = false;
+    # host = "127.0.0.1";
+    openFirewall = true;
     auth = {
       enable = true;
       mode = "basic";
