@@ -126,11 +126,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1795495667,
-        "narHash": "sha256-xaLAnqP2juvcWI360Rzpx28Y7znuN7TB5MARUGN9yu4=",
+        "lastModified": 1796966944,
+        "narHash": "sha256-eIcIkWxr4+9M9O2nYY857GOkJ2MlkofHPeg1r7MAmrY=",
         "owner": "kkkykin",
         "repo": "nur-packages",
-        "rev": "9d269bcae8ca791f264b7b915bc29f16cfa83c30",
+        "rev": "98ace7d8848602bb641b2a6c230ff3b8ec246e62",
         "type": "github"
       },
       "original": {
@@ -150,11 +150,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795079816,
-        "narHash": "sha256-onpivLgRNjyp+d3h5Es5ZeUk9AU1M1fWrHoyd14vJQA=",
+        "lastModified": 1796651466,
+        "narHash": "sha256-6ECNO30/PVo65SaJv2tEONfIebyODmMVlEIf6iM/GBQ=",
         "ref": "refs/heads/main",
-        "rev": "8b2930af17c1f508b1748b8f4c07bbbc5dadfbec",
-        "revCount": 89,
+        "rev": "0537c640a470c5d235c5b924fe1efdd4bc863dfd",
+        "revCount": 91,
         "type": "git",
         "url": "file:///home/kkky/nix-secrets"
       },
@@ -269,11 +269,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1795371335,
-        "narHash": "sha256-oa2P5WZer1A4wuhatl92JyHHEjrrOdIyuvTuI5LUi9Q=",
+        "lastModified": 1796739320,
+        "narHash": "sha256-rBwpUr767wnbGsb/7X+EfDzkbY//HPduw1gSK2M5jGI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+        "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
         "type": "github"
       },
       "original": {

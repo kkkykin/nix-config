@@ -104,6 +104,12 @@ in {
           direct-messages = "opt-out";
         };
       };
+      limits = {
+        multiline = {
+          max-bytes = 4096;
+          max-lines = 100;
+        };
+      };
       network = {
         name = network;
       };

@@ -5,31 +5,37 @@
   secrets,
   ...
 }: let
-  mediaDir = "/var/cache/matterbridge/media";
+  mbDir = "/var/cache/matterbridge";
+  persistDir = "${mbDir}/persist";
+  tmpDir = "${mbDir}/media";
 in {
   users.users.caddy.extraGroups = ["matterbridge"];
 
   systemd.tmpfiles.rules = [
-    "d /var/cache/matterbridge 0750 matterbridge matterbridge -"
-    "d ${mediaDir} 2750 matterbridge matterbridge 7d"
+    "d ${mbDir} 0750 matterbridge matterbridge -"
+    "d ${persistDir} 0550 matterbridge matterbridge -"
+    "d ${tmpDir} 2750 matterbridge matterbridge 7d"
   ];
 
   services.caddy.virtualHosts."*.${secrets.domain}".extraConfig = ''
-    @mb-media host mb.${secrets.domain}
+    @mb-domain host mb.${secrets.domain}
 
-    basic_auth @mb-media {
+    basic_auth @mb-domain argon2id {
       matterbridge {$MATTERBRIDGE_MEDIA_PASS}
     }
 
-    root @mb-media ${mediaDir}
-    file_server @mb-media
+    webdav @mb-domain {
+      root ${mbDir}
+      prefix /dav
+    }
   '';
 
   sops.templates."matterbridge.toml" = {
     owner = "matterbridge";
     content = ''
       [general]
-      MediaDownloadPath = "${mediaDir}"
+      MediaDownloadPath = "${tmpDir}"
+      MediaUploadPath = "${persistDir}"
       MediaServerDownload = "https://mb.${secrets.domain}"
       MediaDownloadSize=30000000
       RemoteNickFormat = ""
@@ -58,8 +64,8 @@ in {
       UseSASL=true
       MessageDelay=600
       IgnoreMessages="^/"
-      UseRelayMsg = true
-      RemoteNickFormat = "{NICK}-{USERID}/{PROTOCOL}"
+      # UseRelayMsg = true
+      RemoteNickFormat = "[{NICK}-{USERID}/{PROTOCOL}] "
       ForwardChannelTimeout = 86400
       ReverseMention = true
       BotMentionTarget = "${config.sops.placeholder.mb_icu_master}"
@@ -68,10 +74,14 @@ in {
       MediaLinkHostRegex = '${config.sops.placeholder.mb_icu_media_link_host_regex}'
       MediaLinkTimeout = 60
 
-      [onebot.qq]
-      Server = "ws://${config.sops.placeholder.mb_qq_host}:3001/"
-      Token = "${config.sops.placeholder.mb_qq_token}"
+      [qqofficial.qq]
+      AppID = "${config.sops.placeholder.mb_qq_app_id}"
+      AppSecret = "${config.sops.placeholder.mb_qq_app_secret}"
+      Sandbox = false
+      UseMarkdown = true
+      PreserveThreading = true
       AllowMention = ["users"]
+      PassiveReplyLimit = 50
       MediaDownloadSize=0
 
 
@@ -84,16 +94,16 @@ in {
       channel="#bridge-test"
 
       [[gateway.inout]]
-      account = "onebot.qq"
-      channel = "${config.sops.placeholder.mb_qq_test_channel}"
-
-      [[gateway.inout]]
       account="telegram.mytelegram"
       channel="-5321965798"
 
       [[gateway.inout]]
       account="discord.mydiscord"
       channel="bridge-test"
+
+      [[gateway.inout]]
+      account="qqofficial.qq"
+      channel="${config.sops.placeholder.mb_qq_channel_test}"
 
       [[gateway]]
       name="brmk"
@@ -104,8 +114,8 @@ in {
       channel="#brmk"
 
       [[gateway.inout]]
-      account = "onebot.qq"
-      channel = "${config.sops.placeholder.mb_qq_brmk_channel}"
+      account="qqofficial.qq"
+      channel="${config.sops.placeholder.mb_qq_channel_brmk}"
 
 
       [[gateway]]
@@ -117,8 +127,9 @@ in {
       channel="#catcat"
 
       [[gateway.inout]]
-      account = "onebot.qq"
-      channel = "${config.sops.placeholder.mb_qq_catcat_channel}"
+      account="qqofficial.qq"
+      channel="${config.sops.placeholder.mb_qq_channel_catcat}"
+
     '';
   };
   services.matterbridge = {
@@ -132,7 +143,8 @@ in {
     // {
       CacheDirectory = "matterbridge";
       CacheDirectoryMode = "0750";
-      ReadWritePaths = [mediaDir];
+      ReadWritePaths = [tmpDir];
+      ReadOnlyPaths = [persistDir];
       # Caddy serves media through the matterbridge group.
       UMask = "0027";
     };

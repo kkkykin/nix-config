@@ -34,7 +34,8 @@ in {
     ../../modules/services/jellyfin.nix
     # ../../modules/services/komga.nix
     ../../modules/services/libvirt.nix
-    ../../modules/services/napcat.nix
+    # ../../modules/services/napcat.nix
+    # ../../modules/services/lucky-lillia-bot.nix
     ../../modules/services/music-sync.nix
     ../../modules/services/openlist.nix
     ../../modules/services/podman.nix
