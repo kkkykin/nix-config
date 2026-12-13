@@ -1,14 +1,37 @@
 {
   username,
   pkgs,
+  secrets,
   ...
-}: {
+}: let
+  mirrorHost = "hub.${secrets.domain}";
+in {
   virtualisation = {
-    containers.enable = true;
-    containers.registries.search = [
-      "docker.io"
-      "ghcr.io"
-    ];
+    containers = {
+      enable = true;
+      registries.settings = {
+        unqualified-search-registries = [
+          "docker.io"
+          "ghcr.io"
+        ];
+        registry = [
+          {
+            prefix = "docker.io";
+            location = "docker.io";
+            mirror = [
+              {location = mirrorHost;}
+            ];
+          }
+          {
+            prefix = "ghcr.io";
+            location = "ghcr.io";
+            mirror = [
+              {location = "${mirrorHost}/ghcr.io";}
+            ];
+          }
+        ];
+      };
+    };
     podman = {
       enable = true;
       dockerCompat = true;

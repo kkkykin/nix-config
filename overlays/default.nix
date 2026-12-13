@@ -8,8 +8,6 @@
         ];
     });
 
-    ergochat = final.unstable.ergochat;
-
     emacs-git-nox = inputs.emacs-overlay.packages.${final.stdenv.hostPlatform.system}.emacs-git-nox;
   };
 
