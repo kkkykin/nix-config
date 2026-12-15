@@ -150,11 +150,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796651466,
-        "narHash": "sha256-6ECNO30/PVo65SaJv2tEONfIebyODmMVlEIf6iM/GBQ=",
+        "lastModified": 1797300908,
+        "narHash": "sha256-DMW8ZG3VMwIj1Vig9kph7ysWaarbjJ4mM/DBdAcWsBE=",
         "ref": "refs/heads/main",
-        "rev": "0537c640a470c5d235c5b924fe1efdd4bc863dfd",
-        "revCount": 91,
+        "rev": "c2fd29bbdf28346606121c4596f48a73620fb822",
+        "revCount": 92,
         "type": "git",
         "url": "file:///home/kkky/nix-secrets"
       },

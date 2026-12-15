@@ -2,10 +2,18 @@
   config,
   pkgs,
   lib,
+  utils,
   ...
 }: let
   ungoogledChromiumUser = "ungoogled-chromium";
   stateDir = "/var/lib/ungoogled-chromium";
+  xvfbCommand = lib.concatStringsSep " " [
+    "${pkgs.xvfb}/bin/Xvfb"
+    "-screen 0 8192x4096x24"
+    "+extension GLX +extension RANDR +extension RENDER"
+    "+extension Composite -extension DOUBLE-BUFFER"
+    "-nolisten tcp -noreset -auth $XAUTHORITY"
+  ];
 in {
   users.groups.${ungoogledChromiumUser} = {};
 
@@ -28,6 +36,8 @@ in {
     after = [
       "network.target"
     ];
+
+    environment.XDG_RUNTIME_DIR = "/run/ungoogled-chromium";
 
     serviceConfig =
       pkgs.kkkykin.lib.serviceHardening
@@ -55,10 +65,15 @@ in {
         RestartSec = 5;
 
         StateDirectory = "ungoogled-chromium";
+        RuntimeDirectory = "ungoogled-chromium";
+        RuntimeDirectoryMode = "0700";
 
+        # Xpra's default /etc/profile sourcing resets PATH on NixOS.
         ExecStart = ''
           ${pkgs.xpra}/bin/xpra start :100 \
             --daemon=no \
+            --source= \
+            --xvfb=${utils.escapeSystemdExecArg xvfbCommand} \
             --html=on \
             --bind-tcp=127.0.0.1:14500 \
             --mdns=no \
