@@ -370,14 +370,6 @@ in {
             max_message_length = 450;
           };
         };
-        qqbot = {
-          enabled = true;
-          extra = {
-            markdown_support = false;
-            dm_policy = "allowlist";
-            group_policy = "allowlist";
-          };
-        };
       };
 
       model = {
